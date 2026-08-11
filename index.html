@@ -14,7 +14,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden; 
+            position: relative;
         }
+        
         .card {
             background: white;
             padding: 40px;
@@ -23,6 +26,7 @@
             text-align: center;
             max-width: 400px;
             margin: 20px;
+            z-index: 10;
         }
         h1 {
             color: #e63946;
@@ -33,13 +37,35 @@
             font-size: 1.1em;
             line-height: 1.6;
         }
+
+        /* --- ANIMATION DE DÉPLACEMENT --- */
+        .anim-calin {
+            position: absolute;
+            bottom: 20px;
+            width: 120px; /* Ajuste la taille si besoin */
+            height: auto;
+            animation: promenade 10s linear infinite;
+        }
+
+        @keyframes promenade {
+            0% {
+                left: -150px; /* Part de l'extérieur gauche */
+            }
+            100% {
+                left: 100%; /* Traverse jusqu'à l'extérieur droit */
+            }
+        }
     </style>
 </head>
 <body>
+
     <div class="card">
-        <h1>MIOU MIOU  ❤️</h1>
-        <p>Un petit message pour te souhaiter une excellente journée.</p>
-        <p>Je t'aime </p>
+        <h1>MIOU MIOU ! ❤️</h1>
+        <p>Je t'aime !</p>
     </div>
+
+    <!-- REMPLACE LE LIEN CI-DESSOUS PAR TON PROPRE LIEN COPIÉ -->
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExazFqa2F3ODR6OWhqYnNwMTE5bmxvbWJzZm1zdXM1MWFnaGlmMW13YyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xR5cPyPoL5HVXSphqA/giphy.gif" alt="Animation de câlin" class="anim-calin">
+
 </body>
 </html>
